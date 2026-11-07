@@ -99,8 +99,8 @@
         "Hint": "HP, level, class and hero points on the cards."
       },
       "FlipMs": {
-        "Name": "Art swap speed (ms)",
-        "Hint": "Interval between art 1 and art 2 while speaking."
+        "Name": "Animation speed (ms)",
+        "Hint": "How long each piece of art stays on screen while speaking."
       },
       "StartMs": {
         "Name": "Start tolerance (ms)",
@@ -195,7 +195,7 @@
       "NoChannel": "Bot connected but not in a voice channel. Join one (the bot follows) or use /entrar.",
       "BridgeOff": "The bot is not connected to this Foundry. Open Foundry Listener (or iniciar.bat) on this machine.",
       "Players": "Players",
-      "PlayersHint": "Call members without an ID here are ignored. Without a chosen actor, the user's character is used. With two arts, the portrait alternates between art 1 and art 2 while speaking; with one, it uses the animation chosen in the settings.",
+      "PlayersHint": "Call members without an ID here are ignored. Without a chosen actor, the user's character is used. With more art, the portrait plays through all of it in order (art 1, 2, 3…, like a gif) while speaking and goes back to art 1 when they stop; with one, it uses the animation chosen in the settings.",
       "Online": "in Foundry now",
       "DiscordId": "Discord ID",
       "DiscordIdPlaceholder": "e.g. 123456789012345678",
@@ -204,8 +204,14 @@
       "UserCharacter": "User's character",
       "NoCharacter": "No character assigned",
       "Closed": "Art 1",
-      "Open": "Art 2 (optional)",
-      "DetectHint": "Look for -closed/-open art (art 1/art 2) next to the character art",
+      "Frames": "Other animation art (optional)",
+      "FrameAdd": "Add art",
+      "FrameUp": "Move up (plays earlier)",
+      "FrameRemove": "Remove this art",
+      "FramePreview": "Preview the animation",
+      "FramePreviewStop": "Stop the preview",
+      "PreviewNone": "Pick at least one piece of art to preview.",
+      "DetectHint": "Look for -closed, -open, -open2, -open3… art next to the character art",
       "DetectAll": "Look for everyone's art",
       "DetectAllDone": "Art found for {count} character(s). Check and save.",
       "NoActor": "Pick a character first.",

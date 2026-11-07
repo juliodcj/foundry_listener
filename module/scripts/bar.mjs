@@ -46,6 +46,7 @@ class PortraitBar {
     this.talk = new Map();   // key → { since, last }: quando começou a falar e quando falou por último
     this.facing = new Map(); // key → { on, at }: virado ou não, e desde quando
     this.faceTimer = null;
+    this.frameIdx = new Map(); // key → quadro da animação que está na tela
   }
 
   // ---- ciclo de vida -------------------------------------------------------
@@ -150,6 +151,7 @@ class PortraitBar {
         this.cardEls.delete(key);
         this.talk.delete(key);
         this.facing.delete(key);
+        this.frameIdx.delete(key);
       }
     }
     this.el.classList.toggle("rf-no-cards", this.cards.length === 0);
@@ -171,10 +173,12 @@ class PortraitBar {
     if (card.actorId) el.dataset.actorId = card.actorId;
     else delete el.dataset.actorId;
     el.style.setProperty("--rf-color", card.color);
+    const frame = (this.frameIdx.get(card.key) ?? 0) % card.frames.length;
+    this.frameIdx.set(card.key, frame);
     el.classList.toggle("rf-gm", card.isGM);
     el.classList.toggle("rf-gm-auto", card.isGM && card.gmMode === "speaking");
     el.classList.toggle("rf-gm-always", card.isGM && card.gmMode === "always");
-    el.classList.toggle("rf-has-open", !!card.open);
+    el.classList.toggle("rf-has-open", card.frames.length > 1);
     el.classList.toggle("rf-no-discord", !card.discordId);
     el.classList.toggle("rf-facing", !!this.facing.get(card.key)?.on);
 
@@ -200,8 +204,7 @@ class PortraitBar {
 
     el.innerHTML = `
       <div class="rf-portrait">
-        <img class="rf-img rf-closed" src="${esc(card.closed)}" alt="" draggable="false">
-        ${card.open ? `<img class="rf-img rf-open" src="${esc(card.open)}" alt="" draggable="false">` : ""}
+        ${card.frames.map((src, i) => `<img class="rf-img rf-frame${i === 0 ? " rf-closed" : ""}${i === frame ? " rf-on" : ""}" src="${esc(src)}" alt="" draggable="false">`).join("")}
       </div>
       <div class="rf-plate">
         <span class="rf-name">${esc(card.name)}</span>
@@ -226,11 +229,16 @@ class PortraitBar {
       const el = this.cardEls.get(card.key);
       if (!el) continue;
       const speaking = !paused && store.isSpeaking(card.discordId);
+      const was = el.classList.contains("rf-speaking");
       el.classList.toggle("rf-speaking", speaking);
       this._trackTalk(card.key, speaking, now);
+      const animated = card.frames.length > 1;
+      // Começou a falar: já pula para o 2º quadro. Parou: volta para a arte 1.
+      if (animated && speaking && !was) this._showFrame(card.key, 1);
+      else if (!speaking) this._showFrame(card.key, 0);
       if (speaking) {
         any = true;
-        if (card.open) anyFlip = true;
+        if (animated) anyFlip = true;
       }
     }
     this.el.classList.toggle("rf-idle", !any);
@@ -304,15 +312,34 @@ class PortraitBar {
     }
   }
 
+  /** Mostra só o quadro `idx` da animação do card (em loop pelo número de artes). */
+  _showFrame(key, idx) {
+    const el = this.cardEls.get(key);
+    if (!el) return;
+    const imgs = el.querySelectorAll(".rf-frame");
+    if (!imgs.length) return;
+    idx %= imgs.length;
+    if (this.frameIdx.get(key) === idx && imgs[idx].classList.contains("rf-on")) return;
+    this.frameIdx.set(key, idx);
+    imgs.forEach((img, i) => img.classList.toggle("rf-on", i === idx));
+  }
+
+  /** Cada card que está falando avança um quadro, como um gif. */
+  _stepFrames() {
+    for (const card of this.cards) {
+      if (card.frames.length < 2) continue;
+      if (!this.cardEls.get(card.key)?.classList.contains("rf-speaking")) continue;
+      this._showFrame(card.key, (this.frameIdx.get(card.key) ?? 0) + 1);
+    }
+  }
+
   _setFlipping(on) {
     if (on && !this.flipTimer) {
       const ms = clamp(Number(getSetting("flipMs")) || 150, 50, 1000);
-      this.el.classList.add("rf-mouth");
-      this.flipTimer = setInterval(() => this.el.classList.toggle("rf-mouth"), ms);
+      this.flipTimer = setInterval(() => this._stepFrames(), ms);
     } else if (!on && this.flipTimer) {
       clearInterval(this.flipTimer);
       this.flipTimer = null;
-      this.el.classList.remove("rf-mouth");
     }
   }
 

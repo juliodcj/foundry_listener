@@ -1,5 +1,5 @@
 import { MODULE_ID, setSetting, t } from "./const.mjs";
-import { getMapping } from "./cards.mjs";
+import { extraFrames, getMapping } from "./cards.mjs";
 import { store } from "./speaking.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -12,8 +12,9 @@ function pickerSource(path) {
 
 /**
  * Procura artes com sufixo ao lado da arte do ator ou do token:
- *   pasta/ezren.webp → pasta/ezren-closed.webp e pasta/ezren-open.webp
- * (qualquer extensão de imagem). Só o GM consegue listar pastas.
+ *   pasta/ezren.webp → pasta/ezren-closed.webp, ezren-open.webp, ezren-open2.webp, ezren-open3.webp…
+ * (qualquer extensão de imagem, "-" ou "_"). As -openN tocam em ordem
+ * numérica depois da -open. Só o GM consegue listar pastas.
  */
 export async function detectArt(actor) {
   const bases = [actor?.img, actor?.prototypeToken?.texture?.src]
@@ -23,21 +24,26 @@ export async function detectArt(actor) {
     const slash = base.lastIndexOf("/");
     const dir = slash >= 0 ? base.slice(0, slash) : "";
     const file = decodeURIComponent(base.slice(slash + 1));
-    const stem = file.replace(/\.[^.]+$/, "").replace(/[-_](closed|open)$/i, "");
+    const stem = file.replace(/\.[^.]+$/, "").replace(/[-_](closed|open\d*)$/i, "");
     let files = [];
     try {
       files = (await FP.browse(pickerSource(base), decodeURIComponent(dir))).files ?? [];
     } catch {
       continue;
     }
-    const find = suffix => files.find(f => {
-      const name = decodeURIComponent(f.split("/").pop()).replace(/\.[^.]+$/, "");
-      return name.toLowerCase() === `${stem}${suffix}`.toLowerCase()
-        || name.toLowerCase() === `${stem}${suffix.replace("-", "_")}`.toLowerCase();
-    });
-    const closed = find("-closed");
-    const open = find("-open");
-    if (closed || open) return { closed: closed ?? base, open: open ?? "" };
+    const lowerStem = stem.toLowerCase();
+    let closed = null;
+    const opens = [];
+    for (const f of files) {
+      const name = decodeURIComponent(f.split("/").pop()).replace(/\.[^.]+$/, "").toLowerCase();
+      if (!name.startsWith(lowerStem)) continue;
+      const m = /^[-_](closed|open)(\d*)$/.exec(name.slice(lowerStem.length));
+      if (!m) continue;
+      if (m[1] === "closed" && !m[2]) closed ??= f;
+      else if (m[1] === "open") opens.push({ f, n: m[2] ? Number(m[2]) : 1 });
+    }
+    opens.sort((a, b) => a.n - b.n);
+    if (closed || opens.length) return { closed: closed ?? base, frames: opens.map(o => o.f) };
   }
   return null;
 }
@@ -55,6 +61,10 @@ export class MappingConfig extends HandlebarsApplicationMixin(ApplicationV2) {
       detect: MappingConfig._onDetect,
       detectAll: MappingConfig._onDetectAll,
       useMember: MappingConfig._onUseMember,
+      addFrame: MappingConfig._onAddFrame,
+      removeFrame: MappingConfig._onRemoveFrame,
+      moveFrame: MappingConfig._onMoveFrame,
+      previewFrames: MappingConfig._onPreviewFrames,
     },
   };
 
@@ -72,6 +82,7 @@ export class MappingConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async close(options) {
     this._unsub?.();
+    for (const stop of this._previews?.values() ?? []) stop();
     return super.close(options);
   }
 
@@ -97,14 +108,14 @@ export class MappingConfig extends HandlebarsApplicationMixin(ApplicationV2) {
         defaultActor: user.character?.name ?? "",
         actors: actorList.map(a => ({ ...a, selected: a.id === actorId })),
         closed: entry.closed ?? "",
-        open: entry.open ?? "",
+        frames: extraFrames(entry),
       };
     });
 
     return {
       players: users.filter(u => !u.isGM),
       gms: users.filter(u => u.isGM),
-      gm: mapping.gm,
+      gm: { ...mapping.gm, frames: extraFrames(mapping.gm) },
       members: this._memberContext(mapping),
       bridgeConnected: store.bridgeConnected,
       channelName: store.channel?.name ?? "",
@@ -181,9 +192,95 @@ export class MappingConfig extends HandlebarsApplicationMixin(ApplicationV2) {
       if (el) el.value = value;
     };
     set("closed", art.closed);
-    set("open", art.open);
+    const list = row.querySelector(".rf-frames");
+    if (list) MappingConfig._setFrames(list, art.frames);
     if (notify) ui.notifications.info(t("Mapping.DetectFound", { name: actor.name }));
     return true;
+  }
+
+  /** Cria a linha de uma arte extra (file-picker + mover + remover). */
+  static _frameRow(list, value = "") {
+    const row = document.createElement("div");
+    row.className = "form-fields rf-frame-row";
+    const picker = document.createElement("file-picker");
+    // O índice só precisa ser único: a ordem salva é a da tela.
+    picker.setAttribute("name", `${list.dataset.field}.${foundry.utils.randomID()}`);
+    picker.setAttribute("type", "image");
+    picker.setAttribute("value", value);
+    row.append(picker);
+    row.insertAdjacentHTML("beforeend", `
+      <button type="button" data-action="moveFrame" data-dir="-1" data-tooltip="${t("Mapping.FrameUp")}"><i class="fa-solid fa-arrow-up"></i></button>
+      <button type="button" data-action="removeFrame" data-tooltip="${t("Mapping.FrameRemove")}"><i class="fa-solid fa-trash"></i></button>`);
+    return row;
+  }
+
+  static _setFrames(list, values) {
+    list.replaceChildren(...values.map(v => MappingConfig._frameRow(list, v)));
+  }
+
+  static _onAddFrame(_event, target) {
+    const list = target.closest(".rf-frames-group")?.querySelector(".rf-frames");
+    if (!list) return;
+    list.append(MappingConfig._frameRow(list));
+  }
+
+  static _onRemoveFrame(_event, target) {
+    target.closest(".rf-frame-row")?.remove();
+  }
+
+  static _onMoveFrame(_event, target) {
+    const row = target.closest(".rf-frame-row");
+    const prev = row?.previousElementSibling;
+    if (prev) prev.before(row);
+  }
+
+  /** Artes na ordem em que tocam: arte 1 e depois as extras, como estão na tela agora. */
+  static _framesFor(group) {
+    const list = group.querySelector(".rf-frames");
+    const field = list.dataset.field; // "users.<id>.frames" ou "gm.frames"
+    const form = group.closest("form");
+    let first = form.querySelector(`[name="${field.replace(/frames$/, "closed")}"]`)?.value;
+    if (!first) {
+      // Sem arte 1, a barra usa a arte do personagem.
+      const userId = group.closest("[data-user-id]")?.dataset.userId;
+      if (userId) {
+        const actorId = form.querySelector(`[name="users.${userId}.actorId"]`)?.value;
+        const actor = game.actors.get(actorId) ?? game.users.get(userId)?.character;
+        first = actor?.img || actor?.prototypeToken?.texture?.src;
+      }
+    }
+    const extras = [...list.querySelectorAll("file-picker")].map(fp => fp.value);
+    return [first, ...extras].map(v => String(v ?? "").trim()).filter(Boolean);
+  }
+
+  /** Toca (ou para) uma prévia da animação, na velocidade configurada. */
+  static _onPreviewFrames(_event, target) {
+    const group = target.closest(".rf-frames-group");
+    const img = group?.querySelector(".rf-frames-preview");
+    if (!img) return;
+    this._previews ??= new Map();
+    const running = this._previews.get(group);
+    if (running) return running();
+
+    const frames = MappingConfig._framesFor(group);
+    if (!frames.length) return ui.notifications.warn(t("Mapping.PreviewNone"));
+    const ms = Math.min(1000, Math.max(50, Number(game.settings.get(MODULE_ID, "flipMs")) || 150));
+    const icon = target.querySelector("i");
+    let i = 0;
+    img.src = frames[0];
+    img.hidden = false;
+    icon.className = "fa-solid fa-stop";
+    target.dataset.tooltip = t("Mapping.FramePreviewStop");
+    const timer = frames.length > 1 ? setInterval(() => { img.src = frames[i = (i + 1) % frames.length]; }, ms) : null;
+    const stop = () => {
+      clearInterval(timer);
+      img.hidden = true;
+      img.removeAttribute("src");
+      icon.className = "fa-solid fa-play";
+      target.dataset.tooltip = t("Mapping.FramePreview");
+      this._previews.delete(group);
+    };
+    this._previews.set(group, stop);
   }
 
   static _onUseMember(_event, target) {
@@ -193,8 +290,13 @@ export class MappingConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     input.showPicker?.();
   }
 
-  static async _onSubmit(_event, _form, formData) {
+  static async _onSubmit(_event, form, formData) {
     const data = foundry.utils.expandObject(formData.object);
+    // Artes extras na ordem em que estão na tela.
+    const framesOf = field => [...form.querySelectorAll(`.rf-frames[data-field="${field}"] file-picker`)]
+      .map(fp => formData.object[fp.getAttribute("name")] ?? fp.value)
+      .map(v => String(v ?? "").trim())
+      .filter(Boolean);
     const users = {};
     const bad = [];
     for (const [userId, raw] of Object.entries(data.users ?? {})) {
@@ -205,14 +307,14 @@ export class MappingConfig extends HandlebarsApplicationMixin(ApplicationV2) {
         discordId: SNOWFLAKE.test(discordId) ? discordId : "",
         actorId: raw.actorId || "",
         closed: raw.closed || "",
-        open: raw.open || "",
+        frames: framesOf(`users.${userId}.frames`),
       };
-      if (entry.discordId || entry.actorId || entry.closed || entry.open) users[userId] = entry;
+      if (entry.discordId || entry.actorId || entry.closed || entry.frames.length) users[userId] = entry;
     }
     const gm = {
       name: String(data.gm?.name ?? "").trim(),
       closed: data.gm?.closed || "",
-      open: data.gm?.open || "",
+      frames: framesOf("gm.frames"),
       useNpc: !!data.gm?.useNpc,
     };
     if (bad.length) ui.notifications.warn(t("Mapping.BadIds", { names: bad.join(", ") }));

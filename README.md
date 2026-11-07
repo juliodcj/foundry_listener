@@ -239,13 +239,17 @@ Ative o módulo **Retratos Falantes** no mundo (Manage Modules).
 - Para cada jogador:
   - **ID do Discord** (clique no botão de lista para escolher entre quem está na call);
   - **Personagem** (vazio = o personagem atribuído ao usuário no Foundry);
-  - **Arte 1** e **Arte 2 (opcional)**. Com as duas, o retrato alterna entre
-    elas enquanto a pessoa fala (ex.: boca fechada e boca aberta). Com uma arte
-    só (estática), o retrato aumenta e diminui de tamanho (ou quica, ou só
-    brilha: veja *Animação com uma arte só*). Sem arte, usa o retrato do ator.
+  - **Arte 1** e **Outras artes da animação (opcional)**: adicione quantas
+    quiser com **Adicionar arte** (a seta sobe uma arte na ordem, a lixeira
+    remove). Enquanto a pessoa fala, o retrato passa por todas em sequência,
+    em loop, como um gif (arte 1 → 2 → 3 → … → 1), e volta para a arte 1
+    quando ela para. Com duas artes é o clássico boca fechada/boca aberta. Com
+    uma arte só (estática), o retrato aumenta e diminui de tamanho (ou quica,
+    ou só brilha: veja *Animação com uma arte só*). Sem arte, usa o retrato do ator.
   - O botão de varinha procura artes com sufixo ao lado da arte do ator ou do
-    token: `ezren.webp` → `ezren-closed.webp` e `ezren-open.webp` (qualquer
-    extensão). **Procurar artes de todos** faz isso para todo mundo.
+    token: `ezren.webp` → `ezren-closed.webp`, `ezren-open.webp`,
+    `ezren-open2.webp`, `ezren-open3.webp`… (qualquer extensão; as `-openN`
+    entram em ordem numérica). **Procurar artes de todos** faz isso para todo mundo.
 - **Mestre**: seu ID do Discord, o nome no card (padrão "Mestre") e as artes.
   Com **Usar o NPC selecionado** ligado, quando você seleciona o token de um
   NPC, o seu card mostra esse NPC enquanto você fala.
@@ -266,7 +270,7 @@ Quem está na call sem ID configurado é ignorado.
 | Tamanho do personagem | mundo | Aumenta ou diminui a arte do personagem sem mexer na placa. |
 | Virar para quem fala | mundo | Desligado por padrão. Quando duas pessoas conversam, uma delas espelha a arte para olhar para a outra (só na barra horizontal). O mestre fica de fora: não vira e não conta como parte da conversa. Diga para que lado as artes olham: se olham para a direita, vira o card mais à direita; se para a esquerda, o mais à esquerda. Só conta quem falou pelo menos meio segundo, e cada card fica pelo menos 1,5 s virado antes de mudar de novo. |
 | Tempo de conversa | mundo | Duas pessoas estão conversando se as duas falaram dentro desse tempo (padrão 6 s). Depois disso a arte desvira. |
-| Velocidade da troca de arte | mundo | Intervalo entre a arte 1 e a arte 2 (padrão 150 ms). |
+| Velocidade da animação | mundo | Tempo de cada arte na tela enquanto a pessoa fala (padrão 150 ms). |
 | Brilho em quem fala | mundo | Contorno na cor do jogador em volta de quem está falando (ligado por padrão). |
 | Esmaecer quem não fala | mundo | A arte de quem está calado fica mais apagada (ligado por padrão). |
 | Animação com uma arte só | mundo | Aumentar e diminuir (padrão), quicar, ou só o brilho. |

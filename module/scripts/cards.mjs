@@ -6,8 +6,17 @@ export function getMapping() {
   const m = getSetting("mapping") ?? {};
   return {
     users: m.users ?? {},
-    gm: { name: "", closed: "", open: "", useNpc: true, ...(m.gm ?? {}) },
+    gm: { name: "", closed: "", useNpc: true, ...(m.gm ?? {}) },
   };
+}
+
+/**
+ * Artes extras da animação (depois da arte 1), na ordem em que tocam.
+ * Configurações antigas tinham só uma extra, em `open`.
+ */
+export function extraFrames(entry) {
+  if (Array.isArray(entry?.frames)) return entry.frames.filter(Boolean);
+  return entry?.open ? [entry.open] : [];
 }
 
 export function actorForUser(user, mapping = getMapping()) {
@@ -90,8 +99,10 @@ export function buildCards() {
       color: userColor(user),
       name: actor.name,
       player: user.name,
-      closed: entry.closed || actor.img || actor.prototypeToken?.texture?.src || "icons/svg/mystery-man.svg",
-      open: entry.open || "",
+      frames: [
+        entry.closed || actor.img || actor.prototypeToken?.texture?.src || "icons/svg/mystery-man.svg",
+        ...extraFrames(entry),
+      ],
       stats: showStats ? actorStats(actor) : {},
     });
   }
@@ -113,8 +124,10 @@ export function buildCards() {
         color: userColor(gmUser),
         name: npc?.name || mapping.gm.name || t("Card.GMName"),
         player: gmUser.name,
-        closed: npc?.img || mapping.gm.closed || gmUser.avatar || "icons/svg/mystery-man.svg",
-        open: npc ? "" : mapping.gm.open || "",
+        frames: [
+          npc?.img || mapping.gm.closed || gmUser.avatar || "icons/svg/mystery-man.svg",
+          ...(npc ? [] : extraFrames(mapping.gm)),
+        ],
         stats: {},
       });
     }

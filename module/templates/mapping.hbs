@@ -41,11 +41,24 @@
           <file-picker name="users.{{id}}.closed" type="image" value="{{closed}}"></file-picker>
         </div>
       </div>
-      <div class="form-group">
-        <label>{{localize "RF.Mapping.Open"}}</label>
-        <div class="form-fields">
-          <file-picker name="users.{{id}}.open" type="image" value="{{open}}"></file-picker>
-          <button type="button" data-action="detect" data-tooltip="{{localize "RF.Mapping.DetectHint"}}"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+      <div class="form-group rf-frames-group">
+        <label>{{localize "RF.Mapping.Frames"}}</label>
+        <div class="rf-frames-box">
+          <img class="rf-frames-preview" alt="" hidden>
+          <div class="rf-frames" data-field="users.{{id}}.frames">
+            {{#each frames}}
+            <div class="form-fields rf-frame-row">
+              <file-picker name="users.{{../id}}.frames.{{@index}}" type="image" value="{{this}}"></file-picker>
+              <button type="button" data-action="moveFrame" data-dir="-1" data-tooltip="{{localize "RF.Mapping.FrameUp"}}"><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" data-action="removeFrame" data-tooltip="{{localize "RF.Mapping.FrameRemove"}}"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            {{/each}}
+          </div>
+          <div class="form-fields">
+            <button type="button" data-action="addFrame"><i class="fa-solid fa-plus"></i> {{localize "RF.Mapping.FrameAdd"}}</button>
+            <button type="button" data-action="previewFrames" data-tooltip="{{localize "RF.Mapping.FramePreview"}}"><i class="fa-solid fa-play"></i></button>
+            <button type="button" data-action="detect" data-tooltip="{{localize "RF.Mapping.DetectHint"}}"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+          </div>
         </div>
       </div>
     </div>
@@ -81,10 +94,23 @@
         <file-picker name="gm.closed" type="image" value="{{gm.closed}}"></file-picker>
       </div>
     </div>
-    <div class="form-group">
-      <label>{{localize "RF.Mapping.Open"}}</label>
-      <div class="form-fields">
-        <file-picker name="gm.open" type="image" value="{{gm.open}}"></file-picker>
+    <div class="form-group rf-frames-group">
+      <label>{{localize "RF.Mapping.Frames"}}</label>
+      <div class="rf-frames-box">
+        <img class="rf-frames-preview" alt="" hidden>
+        <div class="rf-frames" data-field="gm.frames">
+          {{#each gm.frames}}
+          <div class="form-fields rf-frame-row">
+            <file-picker name="gm.frames.{{@index}}" type="image" value="{{this}}"></file-picker>
+            <button type="button" data-action="moveFrame" data-dir="-1" data-tooltip="{{localize "RF.Mapping.FrameUp"}}"><i class="fa-solid fa-arrow-up"></i></button>
+            <button type="button" data-action="removeFrame" data-tooltip="{{localize "RF.Mapping.FrameRemove"}}"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          {{/each}}
+        </div>
+        <div class="form-fields">
+          <button type="button" data-action="addFrame"><i class="fa-solid fa-plus"></i> {{localize "RF.Mapping.FrameAdd"}}</button>
+            <button type="button" data-action="previewFrames" data-tooltip="{{localize "RF.Mapping.FramePreview"}}"><i class="fa-solid fa-play"></i></button>
+        </div>
       </div>
     </div>
     <div class="form-group">

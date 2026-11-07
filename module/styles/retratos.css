@@ -72,11 +72,8 @@
   border: none;
   transform-origin: 50% 100%;
 }
-#rf-bar .rf-open { opacity: 0; }
-
-/* Duas artes: alterna boca fechada/aberta enquanto fala. */
-#rf-bar.rf-mouth .rf-card.rf-speaking.rf-has-open .rf-open { opacity: 1; }
-#rf-bar.rf-mouth .rf-card.rf-speaking.rf-has-open .rf-closed { opacity: 0; }
+/* Várias artes: só o quadro atual aparece; enquanto fala, avança em sequência (como um gif). */
+#rf-bar .rf-frame:not(.rf-on) { opacity: 0; }
 
 /* Uma arte só (estática): aumenta e diminui, quica, ou só o brilho. */
 /* Pulsar como caixa de som: só a imagem, crescendo a partir da base. */
@@ -573,3 +570,18 @@
 }
 .rf-mapping .rf-online { font-size: 11px; opacity: 0.7; }
 .rf-mapping .form-fields button { flex: 0 0 auto; width: auto; }
+.rf-mapping .rf-frames-box { flex: 2; display: flex; flex-direction: column; gap: 4px; }
+.rf-mapping .rf-frames { display: flex; flex-direction: column; gap: 4px; }
+.rf-mapping .rf-frames:empty { display: none; }
+.rf-mapping .rf-frame-row file-picker { flex: 1; }
+.rf-mapping .rf-frame-row:first-child [data-action="moveFrame"] { visibility: hidden; }
+.rf-mapping .rf-frames-preview {
+  align-self: flex-start;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.2));
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.rf-mapping .rf-frames-preview[hidden] { display: none; }
