@@ -29,7 +29,7 @@ Hooks.once("ready", () => {
     //   api.exploration.prompt()            abre a escolha para os jogadores
     //   api.exploration.applyScout()        Efeito: Patrulhar no grupo
     //   api.exploration.applyDefend()       ergue o escudo de quem está Defendendo
-    //   api.exploration.applyAvoidNotice()  Evitar ser Percebido contra os inimigos do combate
+    //   api.exploration.applyAvoidNotice()  Evitar Ser Percebido contra os inimigos do combate
     //   api.exploration.applyAll()          os três de uma vez
     exploration: {
       openGM,

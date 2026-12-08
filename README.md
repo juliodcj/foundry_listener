@@ -357,9 +357,9 @@ O que é automático:
 
 | Atividade | Quando | O que acontece |
 |---|---|---|
-| **Evitar ser Percebido** | Ao escolher | A iniciativa da ficha passa a usar **Furtividade** (volta ao que era quando trocar de atividade). |
+| **Evitar Ser Percebido** | Ao escolher | A iniciativa da ficha passa a usar **Furtividade** (volta ao que era quando trocar de atividade). |
 | | Início do combate | Compara a iniciativa com a **CD de Percepção** de cada inimigo, como no Esgueirar: sucesso = **Indetectado**, falha = **Escondido**, falha crítica = **Observado**. Aplica na ficha a condição do pior resultado e manda a tabela só ao mestre. |
-| **Patrulhar** | Personagem entra no combate | Todo o grupo recebe o **Efeito: Patrulhar** (+1 de bônus de circunstância na iniciativa; some depois da rolagem). |
+| **Patrulhar** | Personagem entra no combate | Todo o grupo recebe o **Efeito: Patrulhar** (bônus de circunstância +1 na iniciativa; some depois da rolagem). |
 | **Defender** | Início do combate | Quem tem escudo empunhado recebe **Erguer um Escudo**. |
 
 Macros (para usar à mão, ou com os automáticos desligados):
@@ -370,12 +370,14 @@ ex.openGM();            // janela do mestre
 ex.prompt();            // pede a escolha aos jogadores
 ex.applyScout();        // Efeito: Patrulhar no grupo
 ex.applyDefend();       // ergue o escudo de quem está Defendendo
-ex.applyAvoidNotice();  // Evitar ser Percebido contra os inimigos do combate
+ex.applyAvoidNotice();  // Evitar Ser Percebido contra os inimigos do combate
 ex.applyAll();          // os três
 ```
 
-Os nomes seguem a tradução brasileira do PF2e para o Foundry. As descrições
-completas vêm do módulo em português; em outros idiomas, do compêndio do
+Nomes e termos seguem o módulo de tradução
+[PF2e - Tradução para Português Brasileiro](https://foundryvtt.com/packages/pathfinder-2e-pt-br)
+(v8.1). As descrições completas vêm deste módulo em português (as que a
+tradução já tem foram copiadas dela); em outros idiomas, do compêndio do
 sistema. Para esconder a linha: Configurações → **Mostrar a atividade de
 exploração**.
 

@@ -36,7 +36,7 @@ export const DEFAULT_OFFERED = ACTIVITIES.slice(0, 9).map(a => a.slug);
 const BY_SLUG = new Map(ACTIVITIES.map(a => [a.slug, a]));
 const BY_UUID = new Map(ACTIVITIES.map(a => [a.uuid, a]));
 
-/** Efeito: Patrulhar (+1 de bônus de circunstância na iniciativa, some depois da rolagem). */
+/** Efeito: Patrulhar (bônus de circunstância +1 na iniciativa, some depois da rolagem). */
 const SCOUT_EFFECT = "Compendium.pf2e.other-effects.Item.EMqGwUi3VMhCjTlF";
 /** Efeito: Erguer um Escudo. */
 const SHIELD_EFFECT = "Compendium.pf2e.equipment-effects.Item.2YgXoHvJfrDHucMr";
@@ -125,7 +125,7 @@ export function hasActivity(actor, slug) {
 
 /**
  * Troca as atividades do personagem. Copia do compêndio as que faltam na
- * ficha e acerta a iniciativa: Evitar ser Percebido rola Furtividade; ao
+ * ficha e acerta a iniciativa: Evitar Ser Percebido rola Furtividade; ao
  * sair dela, volta para o que estava antes.
  */
 export async function setActivities(actor, slugs) {
@@ -307,7 +307,7 @@ function degreeOf(total, dc) {
 }
 
 /**
- * Evitar ser Percebido: compara a iniciativa (rolada com Furtividade) com a
+ * Evitar Ser Percebido: compara a iniciativa (rolada com Furtividade) com a
  * CD de Percepção de cada inimigo, como no Esgueirar. Sucesso: Indetectado;
  * falha: Escondido; falha crítica: Observado. Aplica na ficha a condição do
  * pior resultado (a condição vale contra todos) e manda a tabela só ao mestre.
