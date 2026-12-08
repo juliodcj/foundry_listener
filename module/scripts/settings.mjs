@@ -2,6 +2,8 @@ import { MODULE_ID } from "./const.mjs";
 import { bar } from "./bar.mjs";
 import { bridge } from "./bridge.mjs";
 import { MappingConfig } from "./mapping-app.mjs";
+import { DEFAULT_OFFERED } from "./exploration.mjs";
+import { refreshGM } from "./exploration-apps.mjs";
 
 /** Botão nas configurações: não abre janela, só traz a barra de volta. */
 class RestoreBarMenu extends foundry.applications.api.ApplicationV2 {
@@ -70,6 +72,30 @@ export function registerSettings() {
     name: "RF.Settings.ShowStats.Name", hint: "RF.Settings.ShowStats.Hint",
     scope: "world", config: true, type: Boolean, default: true,
     onChange: rebuild,
+  });
+
+  // ---- atividades de exploração (PF2e) ----------------------------------------
+  // Oferecidas, uma ou várias e efeitos automáticos: mudam na janela do mestre.
+
+  reg("showExploration", {
+    name: "RF.Settings.ShowExploration.Name", hint: "RF.Settings.ShowExploration.Hint",
+    scope: "world", config: true, type: Boolean, default: true,
+    onChange: rebuild,
+  });
+
+  reg("explorationOffered", {
+    scope: "world", config: false, type: Array, default: DEFAULT_OFFERED,
+    onChange: () => refreshGM(),
+  });
+
+  reg("explorationMulti", {
+    scope: "world", config: false, type: Boolean, default: false,
+    onChange: () => refreshGM(),
+  });
+
+  reg("explorationAutoApply", {
+    scope: "world", config: false, type: Boolean, default: true,
+    onChange: () => refreshGM(),
   });
 
   reg("flipMs", {

@@ -46,7 +46,8 @@
       "Disconnected": "Discord bot disconnected (is the bot running?)"
     },
     "Controls": {
-      "Toggle": "Talking Portraits: show/hide the bar"
+      "Toggle": "Talking Portraits: show/hide the bar",
+      "Exploration": "Exploration activities"
     },
     "Keys": {
       "Toggle": {
@@ -185,6 +186,10 @@
       "SpeakingGlow": {
         "Name": "Glow on who is speaking",
         "Hint": "Outline in the player's color around the character while they speak."
+      },
+      "ShowExploration": {
+        "Name": "Show exploration activity",
+        "Hint": "Text under the hero points with each character's exploration activity. Click to change; hover for the description. PF2e only."
       }
     },
     "Mapping": {
@@ -224,6 +229,97 @@
       "UseNpcHint": "With an NPC token selected, the GM card shows that NPC.",
       "BadIds": "Ignored invalid Discord IDs: {names}. An ID has 17 to 20 digits.",
       "Saved": "Portrait settings saved."
+    },
+    "Exploration": {
+      "GMTitle": "Exploration Activities",
+      "Offered": "Offered activities",
+      "Offer": "Offer {name}",
+      "Rules": "Rules",
+      "Multi": "Allow more than one activity per character",
+      "AutoApply": "Apply effects automatically in combat",
+      "Party": "Party status",
+      "NoPlayersList": "No player with a character on the bar.",
+      "ClearAll": "Clear choices",
+      "Send": "Send to players",
+      "Sent": "Choice sent to {n} player(s).",
+      "NoPlayers": "No connected player with a character.",
+      "PickerTitle": "Exploration activity: {name}",
+      "HintOne": "Pick one activity. The arrow shows the full description.",
+      "HintMulti": "You can pick more than one. The arrow shows the full description.",
+      "FullDescription": "Full description",
+      "FullDescriptionOf": "Full description of {name}",
+      "PickNone": "None",
+      "Keep": "Close (keep the previous one)",
+      "Confirm": "Confirm",
+      "InitiativeStealth": "{name}: initiative now uses Stealth.",
+      "Choosing": "Choosing…",
+      "NoActivity": "No activity",
+      "ClickToChange": "Click to change.",
+      "CardLabel": "Exploration activity: {text}",
+      "BadgeAuto": "automatic",
+      "ChatSpeaker": "Exploration",
+      "ChatScout": "{scouts} scouted ahead: the party gets Effect: Scout (+1 circumstance bonus to initiative).",
+      "ChatScoutOne": "{name} gets Effect: Scout (+1 circumstance bonus to initiative).",
+      "ChatDefend": "{name} was Defending and enters combat with their shield raised.",
+      "ChatDefendNoShield": "{name} was Defending but isn't wielding a shield.",
+      "NoScout": "Nobody in the party is Scouting.",
+      "NoCombat": "There is no active combat.",
+      "AvoidNoRoll": "no initiative yet. The result comes when initiative is rolled.",
+      "AvoidNoEnemies": "no enemies in the combat to compare against.",
+      "AvoidRolled": "Stealth {total} for initiative.",
+      "AvoidNotStealth": "Warning: initiative wasn't using Stealth.",
+      "AvoidEnemy": "Enemy",
+      "AvoidDC": "Perception DC",
+      "AvoidResult": "Result",
+      "Degree": {
+        "critSuccess": "Undetected (critical success)",
+        "success": "Undetected",
+        "fail": "Hidden",
+        "critFail": "Observed"
+      },
+      "AvoidApplied": "Condition applied to the sheet: {condition}. It's the worst result, since the condition applies against everyone.",
+      "AvoidObserved": "Some enemy noticed: no condition applied (Observed).",
+      "AvoidNote": "Natural 20 and 1 not counted. On a failure, Hidden only applies with cover or concealment: the GM decides. Against someone who doesn't know about the character yet, the GM can use Unnoticed.",
+      "Condition": {
+        "undetected": "Undetected",
+        "hidden": "Hidden"
+      },
+      "Names": {
+        "avoid-notice": "Avoid Notice",
+        "defend": "Defend",
+        "scout": "Scout",
+        "search": "Search",
+        "investigate": "Investigate",
+        "detect-magic": "Detect Magic",
+        "follow-the-expert": "Follow the Expert",
+        "hustle": "Hustle",
+        "repeat-a-spell": "Repeat a Spell",
+        "sustain-an-effect": "Sustain an Effect",
+        "refocus": "Refocus",
+        "research": "Research",
+        "compose-missive": "Compose Missive"
+      },
+      "Short": {
+        "avoid-notice": "You travel at half speed trying not to be noticed. At the start of an encounter, you roll Stealth for initiative.",
+        "defend": "You travel at half speed with your shield raised.",
+        "scout": "You scout ahead and behind the group. Everyone in the party gains a +1 circumstance bonus to their next initiative roll.",
+        "search": "You look for hidden doors, concealed hazards and the like, at half speed.",
+        "investigate": "You look for clues along the way with secret Recall Knowledge checks.",
+        "detect-magic": "You cast Detect Magic at regular intervals while traveling.",
+        "follow-the-expert": "You follow an expert ally and use their help on a skill check.",
+        "hustle": "You travel at double speed for a limited time.",
+        "repeat-a-spell": "You cast the same spell over and over while traveling.",
+        "sustain-an-effect": "You sustain an effect while traveling at half speed.",
+        "refocus": "Ten minutes of devotion to regain 1 Focus Point.",
+        "research": "You research a topic in books and records.",
+        "compose-missive": "You spend 10 minutes writing or drawing a missive."
+      },
+      "Mech": {
+        "avoid-notice": "Automatic: initiative uses Stealth. At the start of combat, it's compared with each enemy's Perception DC to mark Hidden or Undetected.",
+        "defend": "Automatic: at the start of combat, you raise your shield (Raise a Shield), if you're wielding one.",
+        "scout": "Automatic: when entering combat, the whole party gets Effect: Scout (+1 circumstance bonus to initiative).",
+        "workbench": "PF2e Workbench: the GM rolls the secret checks with the Search and Investigate macro."
+      }
     }
   }
 }

@@ -1,5 +1,7 @@
 import { getSetting, t } from "./const.mjs";
 import { gmSpeaker } from "./gm-speaker.mjs";
+import { activityMechanic, activityShort, currentActivities, isPf2e } from "./exploration.mjs";
+import { activityLabel } from "./exploration-apps.mjs";
 
 /** Configuração salva pelo GM (discord ↔ usuário ↔ ator, artes). */
 export function getMapping() {
@@ -69,6 +71,34 @@ export function actorStats(actor) {
   return stats;
 }
 
+const escHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[c]);
+
+/**
+ * Linha da atividade de exploração embaixo dos pontos de heroísmo:
+ * texto curto, dica com a descrição e o efeito, e se quem vê pode mudar.
+ */
+export function explorationInfo(actor) {
+  if (!isPf2e() || actor?.type !== "character") return null;
+  const label = activityLabel(actor);
+  const canEdit = game.user.isGM || actor.isOwner;
+  const parts = [];
+  if (label.state === "set") {
+    for (const a of currentActivities(actor)) {
+      parts.push(`<strong>${escHtml(a.name)}</strong>`);
+      if (!a.slug) continue;
+      parts.push(escHtml(activityShort(a.slug)));
+      const mech = activityMechanic(a.slug);
+      if (mech) parts.push(`<em>${escHtml(mech)}</em>`);
+    }
+  } else {
+    parts.push(`<strong>${escHtml(label.text)}</strong>`);
+  }
+  if (canEdit) parts.push(`<small>${escHtml(t("Exploration.ClickToChange"))}</small>`);
+  return { ...label, tooltip: parts.join("<br>"), canEdit };
+}
+
 function userColor(user) {
   const c = user.color;
   return (c?.css ?? c?.toString?.() ?? String(c ?? "")) || "#c9a14a";
@@ -82,6 +112,7 @@ export function buildCards() {
   const mapping = getMapping();
   const filter = getSetting("cardFilter");
   const showStats = getSetting("showStats");
+  const showExploration = getSetting("showExploration");
   const cards = [];
 
   for (const user of game.users) {
@@ -104,6 +135,7 @@ export function buildCards() {
         ...extraFrames(entry),
       ],
       stats: showStats ? actorStats(actor) : {},
+      exploration: showExploration ? explorationInfo(actor) : null,
     });
   }
 

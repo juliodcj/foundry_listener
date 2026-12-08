@@ -46,7 +46,8 @@
       "Disconnected": "Bot do Discord desconectado (o bot está aberto?)"
     },
     "Controls": {
-      "Toggle": "Retratos Falantes: mostrar/esconder a barra"
+      "Toggle": "Retratos Falantes: mostrar/esconder a barra",
+      "Exploration": "Atividades de exploração"
     },
     "Keys": {
       "Toggle": {
@@ -185,6 +186,10 @@
       "SpeakingGlow": {
         "Name": "Brilho em quem fala",
         "Hint": "Contorno na cor do jogador em volta do personagem enquanto ele fala."
+      },
+      "ShowExploration": {
+        "Name": "Mostrar a atividade de exploração",
+        "Hint": "Texto abaixo dos pontos de heroísmo com a atividade de exploração de cada personagem. Clique para mudar; passe o mouse para ver a descrição. Só no PF2e."
       }
     },
     "Mapping": {
@@ -224,6 +229,112 @@
       "UseNpcHint": "Com um token de NPC selecionado, o card do mestre mostra esse NPC.",
       "BadIds": "IDs do Discord inválidos ignorados: {names}. Um ID tem 17 a 20 dígitos.",
       "Saved": "Configuração dos retratos salva."
+    },
+    "Exploration": {
+      "GMTitle": "Atividades de Exploração",
+      "Offered": "Atividades oferecidas",
+      "Offer": "Oferecer {name}",
+      "Rules": "Regras",
+      "Multi": "Permitir mais de uma atividade por personagem",
+      "AutoApply": "Aplicar os efeitos automaticamente no combate",
+      "Party": "Situação do grupo",
+      "NoPlayersList": "Nenhum jogador com personagem na barra.",
+      "ClearAll": "Limpar escolhas",
+      "Send": "Enviar aos jogadores",
+      "Sent": "Escolha enviada para {n} jogador(es).",
+      "NoPlayers": "Nenhum jogador conectado com personagem.",
+      "PickerTitle": "Atividade de exploração: {name}",
+      "HintOne": "Escolha uma atividade. A seta mostra a descrição completa.",
+      "HintMulti": "Pode marcar mais de uma. A seta mostra a descrição completa.",
+      "FullDescription": "Descrição completa",
+      "FullDescriptionOf": "Descrição completa de {name}",
+      "PickNone": "Nenhuma",
+      "Keep": "Fechar (manter a anterior)",
+      "Confirm": "Confirmar",
+      "InitiativeStealth": "{name}: a iniciativa agora usa Furtividade.",
+      "Choosing": "Escolhendo…",
+      "NoActivity": "Sem atividade",
+      "ClickToChange": "Clique para mudar.",
+      "CardLabel": "Atividade de exploração: {text}",
+      "BadgeAuto": "automático",
+      "ChatSpeaker": "Exploração",
+      "ChatScout": "{scouts} patrulhou à frente: o grupo recebe o Efeito: Patrulhar (+1 de bônus de circunstância na iniciativa).",
+      "ChatScoutOne": "{name} recebe o Efeito: Patrulhar (+1 de bônus de circunstância na iniciativa).",
+      "ChatDefend": "{name} estava Defendendo e entra no combate com o escudo erguido.",
+      "ChatDefendNoShield": "{name} estava Defendendo, mas não tem um escudo empunhado.",
+      "NoScout": "Ninguém do grupo está Patrulhando.",
+      "NoCombat": "Não há combate ativo.",
+      "AvoidNoRoll": "ainda sem iniciativa. O resultado sai quando a iniciativa for rolada.",
+      "AvoidNoEnemies": "não há inimigos no combate para comparar.",
+      "AvoidRolled": "Furtividade {total} na iniciativa.",
+      "AvoidNotStealth": "Atenção: a iniciativa não estava em Furtividade.",
+      "AvoidEnemy": "Inimigo",
+      "AvoidDC": "CD de Percepção",
+      "AvoidResult": "Resultado",
+      "Degree": {
+        "critSuccess": "Indetectado (sucesso crítico)",
+        "success": "Indetectado",
+        "fail": "Escondido",
+        "critFail": "Observado"
+      },
+      "AvoidApplied": "Condição aplicada na ficha: {condition}. É o pior resultado, porque a condição vale contra todos.",
+      "AvoidObserved": "Algum inimigo percebeu: nenhuma condição aplicada (Observado).",
+      "AvoidNote": "Sem contar 20 ou 1 natural. Na falha, Escondido só vale se houver cobertura ou ocultação: o mestre decide. Contra quem ainda não sabe do personagem, o mestre pode usar Despercebido.",
+      "Condition": {
+        "undetected": "Indetectado",
+        "hidden": "Escondido"
+      },
+      "Names": {
+        "avoid-notice": "Evitar ser Percebido",
+        "defend": "Defender",
+        "scout": "Patrulhar",
+        "search": "Procurar",
+        "investigate": "Investigar",
+        "detect-magic": "Detectar Magia",
+        "follow-the-expert": "Seguir o Especialista",
+        "hustle": "Trotar",
+        "repeat-a-spell": "Repetir uma magia",
+        "sustain-an-effect": "Sustentar um Efeito",
+        "refocus": "Refocar",
+        "research": "Pesquisa",
+        "compose-missive": "Compor Missiva"
+      },
+      "Short": {
+        "avoid-notice": "Você viaja à metade da velocidade tentando não ser percebido. No início de um encontro, rola Furtividade na iniciativa.",
+        "defend": "Você viaja à metade da velocidade com o escudo erguido.",
+        "scout": "Você patrulha à frente e atrás do grupo. Todos do grupo recebem +1 de bônus de circunstância na próxima iniciativa.",
+        "search": "Você procura portas ocultas, perigos escondidos e afins, à metade da velocidade.",
+        "investigate": "Você busca pistas pelo caminho com testes secretos de Recordar Conhecimento.",
+        "detect-magic": "Você conjura Detectar Magia em intervalos regulares enquanto viaja.",
+        "follow-the-expert": "Você acompanha um aliado especialista e usa a ajuda dele num teste de perícia.",
+        "hustle": "Você viaja ao dobro da velocidade por tempo limitado.",
+        "repeat-a-spell": "Você conjura a mesma magia repetidamente enquanto viaja.",
+        "sustain-an-effect": "Você sustenta um efeito enquanto viaja à metade da velocidade.",
+        "refocus": "Dez minutos de dedicação para recuperar 1 Ponto de Foco.",
+        "research": "Você pesquisa um assunto em livros e registros.",
+        "compose-missive": "Você passa 10 minutos escrevendo ou desenhando uma missiva."
+      },
+      "Mech": {
+        "avoid-notice": "Automático: a iniciativa passa a usar Furtividade. No início do combate, compara com a CD de Percepção de cada inimigo e marca Escondido ou Indetectado.",
+        "defend": "Automático: no início do combate, você ergue o escudo (Erguer um Escudo), se tiver um empunhado.",
+        "scout": "Automático: ao entrar no combate, todo o grupo recebe o Efeito: Patrulhar (+1 de bônus de circunstância na iniciativa).",
+        "workbench": "PF2e Workbench: o mestre rola os testes secretos com a macro de Procurar e Investigar."
+      },
+      "Full": {
+        "avoid-notice": "Você faz um teste de Furtividade para evitar ser percebido enquanto viaja à metade da velocidade. Se estiver Evitando ser Percebido no início de um encontro, normalmente rola Furtividade em vez de Percepção, tanto para determinar sua iniciativa quanto para ver se os inimigos o percebem (com base nas CDs de Percepção deles, como no Esgueirar, independentemente do resultado da iniciativa deles).",
+        "defend": "Você se move à metade da sua velocidade de viagem com o escudo erguido. Se um combate começar, você recebe os benefícios de Erguer um Escudo antes do seu primeiro turno.",
+        "scout": "Você patrulha à frente e atrás do grupo para vigiar perigos, movendo-se à metade da velocidade. No início do próximo encontro, todas as criaturas do seu grupo recebem +1 de bônus de circunstância nas rolagens de iniciativa.",
+        "search": "Você Busca minuciosamente portas ocultas, perigos escondidos e afins. Normalmente consegue deduzir quais lugares vale a pena verificar e se move à metade da velocidade, mas, para ser minucioso e garantir que verificou tudo, precisa viajar a no máximo 90 metros por minuto, ou 45 metros por minuto para verificar tudo antes de passar por cima. Você sempre pode ir mais devagar enquanto Procura para cobrir a área com mais cuidado, e o talento Procura Acelerada aumenta essas velocidades máximas. Se você passar por uma porta, item ou perigo secreto enquanto Procura, o mestre faz um teste secreto gratuito de Buscar para ver se você o nota. Em lugares com muitos objetos, é preciso parar e gastar bem mais tempo para procurar direito.",
+        "investigate": "Você busca informações sobre os arredores enquanto viaja à metade da velocidade. Usa Recordar Conhecimento como teste secreto para descobrir pistas entre as coisas que vê e com que interage pelo caminho. Pode usar qualquer perícia que tenha a ação Recordar Conhecimento enquanto Investiga, mas o mestre decide se a perícia é relevante para as pistas que você poderia encontrar.",
+        "detect-magic": "Você conjura Detectar Magia em intervalos regulares. Você se move à metade da sua velocidade de viagem ou mais devagar. Não há chance de deixar passar uma aura mágica sem querer a até 90 metros por minuto, mas é preciso viajar a no máximo 45 metros por minuto para detectar auras mágicas antes de o grupo entrar nelas.",
+        "follow-the-expert": "Escolha um aliado que esteja fazendo um teste de perícia recorrente durante a exploração, como escalar, ou outra tática de exploração que exija teste de perícia (como Evitar ser Percebido). O aliado precisa ser pelo menos especialista nessa perícia e estar disposto a ajudar. Enquanto Segue o Especialista, você acompanha a tática dele ou faz testes de perícia parecidos.\nGraças à ajuda do aliado, você pode somar seu nível como bônus de proficiência no teste de perícia, mesmo sem ser treinado. Além disso, recebe um bônus de circunstância no teste conforme a proficiência do aliado (+2 especialista, +3 mestre, +4 lendário).",
+        "hustle": "Você se esforça para viajar ao dobro da sua velocidade de viagem. Só pode Trotar por um número de minutos igual ao seu modificador de Constituição × 10 (mínimo de 10 minutos). Num grupo que está Trotando, use o menor modificador de Constituição entre todos para definir por quanto tempo o grupo consegue Trotar junto.",
+        "repeat-a-spell": "Você conjura repetidamente a mesma magia enquanto se move à metade da velocidade. Normalmente é um truque que você quer ativo caso um combate comece, e precisa ser uma magia que você conjura com 2 ações ou menos. Repetir uma magia que exige decisões complexas pode deixar você Fatigado, a critério do mestre.",
+        "sustain-an-effect": "Você Sustenta um efeito de duração sustentada enquanto se move à metade da velocidade. A maioria desses efeitos pode ser sustentada por 10 minutos, embora alguns indiquem outra duração. Sustentar um efeito que exige decisões complexas pode deixar você Fatigado, a critério do mestre.",
+        "refocus": "Requisito: você tem uma reserva de foco.\nVocê passa 10 minutos realizando atos que restauram sua conexão mágica. Isso recupera 1 Ponto de Foco da sua reserva de foco. Os atos necessários estão descritos na classe ou habilidade que lhe dá as magias de foco e normalmente podem coincidir com outras tarefas ligadas à fonte dessas magias. Por exemplo, um clérigo com magias de foco de uma divindade sagrada geralmente pode Refocar enquanto trata os ferimentos dos aliados.",
+        "research": "Você vasculha informações para aprender mais sobre o assunto em questão. Escolha o tema da pesquisa, a seção da biblioteca ou outra divisão, conforme o tipo de pesquisa, e faça um teste de perícia. As perícias e a CD dependem da tarefa de pesquisa, e a atividade Pesquisa ganha os traços adequados ao tipo de pesquisa (como linguístico ao folhear livros).\nSucesso Crítico: você ganha 2 pontos de pesquisa.\nSucesso: você ganha 1 ponto de pesquisa.\nFalha Crítica: você faz uma descoberta falsa e perde 1 ponto de pesquisa.",
+        "compose-missive": "Você passa 10 minutos desenhando, escrevendo ou gravando, cobrindo a superfície da missiva com texto, imagens ou relevos."
+      }
     }
   }
 }

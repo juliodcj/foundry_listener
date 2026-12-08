@@ -329,6 +329,56 @@ tamanho como padrão para todos** (botão que só o mestre vê).
 Só o mestre vê a bolinha de status na barra: **verde** = conectado ao bot,
 **vermelha** = sem bot (a barra continua aparecendo, só não anima).
 
+### Atividades de exploração (PF2e)
+
+Embaixo dos pontos de heroísmo de cada card aparece a **atividade de
+exploração** do personagem (por exemplo *Patrulhar*), ou *Sem atividade*, ou
+*Escolhendo…* enquanto a pessoa está com a janela aberta. Passe o mouse para
+ver a descrição e o que o módulo faz sozinho; clique para mudar (o dono do
+personagem ou o mestre).
+
+**Mestre:** botão de **bússola** na barra de ferramentas de tokens (à
+esquerda). Na janela:
+
+- marque no checkbox as atividades que os jogadores podem escolher; clique no
+  nome para ler a descrição completa;
+- **Permitir mais de uma atividade por personagem** e **Aplicar os efeitos
+  automaticamente no combate**;
+- **Situação do grupo**: o que cada um escolheu (clique para mudar por ele);
+- **Enviar aos jogadores**: abre a janela de escolha na tela de quem está
+  conectado. Quem fecha sem escolher fica com a atividade anterior.
+
+A escolha fica no campo de exploração da própria ficha do PF2e, o mesmo da
+aba Exploração da ficha do Grupo; por isso a macro de **Procurar e Investigar
+do PF2e Workbench** já enxerga quem está Procurando ou Investigando. Se a ação
+não estiver na ficha, o módulo a copia do compêndio do sistema.
+
+O que é automático:
+
+| Atividade | Quando | O que acontece |
+|---|---|---|
+| **Evitar ser Percebido** | Ao escolher | A iniciativa da ficha passa a usar **Furtividade** (volta ao que era quando trocar de atividade). |
+| | Início do combate | Compara a iniciativa com a **CD de Percepção** de cada inimigo, como no Esgueirar: sucesso = **Indetectado**, falha = **Escondido**, falha crítica = **Observado**. Aplica na ficha a condição do pior resultado e manda a tabela só ao mestre. |
+| **Patrulhar** | Personagem entra no combate | Todo o grupo recebe o **Efeito: Patrulhar** (+1 de bônus de circunstância na iniciativa; some depois da rolagem). |
+| **Defender** | Início do combate | Quem tem escudo empunhado recebe **Erguer um Escudo**. |
+
+Macros (para usar à mão, ou com os automáticos desligados):
+
+```js
+const ex = game.modules.get("retratos-falantes").api.exploration;
+ex.openGM();            // janela do mestre
+ex.prompt();            // pede a escolha aos jogadores
+ex.applyScout();        // Efeito: Patrulhar no grupo
+ex.applyDefend();       // ergue o escudo de quem está Defendendo
+ex.applyAvoidNotice();  // Evitar ser Percebido contra os inimigos do combate
+ex.applyAll();          // os três
+```
+
+Os nomes seguem a tradução brasileira do PF2e para o Foundry. As descrições
+completas vêm do módulo em português; em outros idiomas, do compêndio do
+sistema. Para esconder a linha: Configurações → **Mostrar a atividade de
+exploração**.
+
 ---
 
 ## 5. Rotina de cada sessão

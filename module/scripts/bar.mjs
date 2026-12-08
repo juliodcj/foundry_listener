@@ -1,6 +1,7 @@
 import { getSetting, setSetting, t } from "./const.mjs";
 import { store } from "./speaking.mjs";
 import { buildCards, trackedActorIds } from "./cards.mjs";
+import { openPicker } from "./exploration-apps.mjs";
 
 const MIN_SCALE = 0.4;
 const MAX_SCALE = 2.5;
@@ -109,6 +110,8 @@ class PortraitBar {
     // Pontos de heroísmo: clique dá um, botão direito tira um.
     this.cardsEl.addEventListener("click", ev => this._onHeroClick(ev, +1));
     this.cardsEl.addEventListener("contextmenu", ev => this._onHeroClick(ev, -1));
+    // Atividade de exploração: clique abre a janela de escolha (dono ou mestre).
+    this.cardsEl.addEventListener("click", ev => this._onExploreClick(ev));
     window.addEventListener("resize", foundry.utils.debounce(() => this.applyLayout(), 100));
     // Cards aparecendo e sumindo (modo compacto, card do GM, imagens
     // carregando) mudam o tamanho: reposiciona para continuar dentro da tela.
@@ -197,6 +200,12 @@ class PortraitBar {
           ? `<img class="${on ? "on" : ""}" src="${esc(heroIcon)}" alt="" draggable="false">`
           : `<i class="${on ? "on" : ""}"></i>`).join("")}
       </div>` : "";
+    const ex = card.exploration;
+    const explore = ex ? `
+        <button type="button" class="rf-explore rf-explore-${ex.state}${ex.canEdit ? " rf-explore-edit" : ""}"
+          data-tooltip="${esc(ex.tooltip)}" data-tooltip-direction="DOWN" aria-label="${esc(t("Exploration.CardLabel", { text: ex.text }))}">
+          <i class="fa-solid fa-compass"></i><span>${esc(ex.text)}</span>
+        </button>` : "";
     const sub = [
       s.level !== undefined ? `${t("Card.Level")} ${s.level}` : "",
       s.className ?? "",
@@ -213,6 +222,7 @@ class PortraitBar {
           ${sub ? `<span class="rf-sub">${esc(sub)}</span>` : ""}
         </div>
         ${hp || hero ? `<div class="rf-stats-row">${hp}${hero}</div>` : ""}
+        ${explore}
       </div>
     `;
   }
@@ -605,8 +615,19 @@ class PortraitBar {
     await actor.update({ "system.resources.heroPoints.value": value });
   }
 
+  _onExploreClick(ev) {
+    const btn = ev.target.closest(".rf-explore");
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    btn.blur();
+    if (!btn.classList.contains("rf-explore-edit")) return;
+    const actor = game.actors.get(btn.closest(".rf-card")?.dataset.actorId);
+    if (actor) openPicker(actor);
+  }
+
   _onCardDblClick(ev) {
-    if (ev.target.closest(".rf-hero.rf-hero-edit")) return;
+    if (ev.target.closest(".rf-hero.rf-hero-edit, .rf-explore")) return;
     const actorId = ev.target.closest(".rf-card")?.dataset.actorId;
     const actor = actorId ? game.actors.get(actorId) : null;
     if (actor?.testUserPermission(game.user, "OBSERVER")) actor.sheet.render(true);

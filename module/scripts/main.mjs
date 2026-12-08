@@ -5,6 +5,8 @@ import { bridge } from "./bridge.mjs";
 import { emit, initSocket } from "./socket.mjs";
 import { gmSpeaker } from "./gm-speaker.mjs";
 import { store } from "./speaking.mjs";
+import * as exploration from "./exploration.mjs";
+import { openGM, openPicker, refreshGM } from "./exploration-apps.mjs";
 
 Hooks.once("init", () => {
   registerSettings();
@@ -20,7 +22,27 @@ Hooks.once("ready", () => {
   gmSpeaker.onChange(() => bar.rebuild());
 
   // Para macros e depuração: game.modules.get("retratos-falantes").api
-  game.modules.get(MODULE_ID).api = { bar, bridge, store, gmSpeaker };
+  game.modules.get(MODULE_ID).api = {
+    bar, bridge, store, gmSpeaker,
+    // Atividades de exploração, para macros:
+    //   api.exploration.openGM()            janela do mestre
+    //   api.exploration.prompt()            abre a escolha para os jogadores
+    //   api.exploration.applyScout()        Efeito: Patrulhar no grupo
+    //   api.exploration.applyDefend()       ergue o escudo de quem está Defendendo
+    //   api.exploration.applyAvoidNotice()  Evitar ser Percebido contra os inimigos do combate
+    //   api.exploration.applyAll()          os três de uma vez
+    exploration: {
+      openGM,
+      openPicker,
+      prompt: exploration.promptPlayers,
+      applyScout: exploration.applyScout,
+      applyDefend: exploration.applyDefend,
+      applyAvoidNotice: exploration.applyAvoidNotice,
+      applyAll: exploration.applyAll,
+      get: exploration.currentActivities,
+      set: exploration.setActivities,
+    },
+  };
 });
 
 // Quem é o GM ativo pode mudar quando GMs entram e saem.
@@ -36,8 +58,22 @@ Hooks.on("updateUser", (user, changes) => {
 Hooks.on("createUser", () => bar.requestRebuild());
 Hooks.on("deleteUser", () => bar.requestRebuild());
 
-// Dados da ficha (HP, hero points, nível, classe) em tempo real.
-Hooks.on("updateActor", actor => bar.onActorChange(actor));
+// Dados da ficha (HP, hero points, nível, classe, exploração) em tempo real.
+Hooks.on("updateActor", (actor, changes) => {
+  bar.onActorChange(actor);
+  if (foundry.utils.hasProperty(changes, "system.exploration")) refreshGM();
+});
+
+// Atividades de exploração: alguém abriu ou fechou a janela de escolha.
+Hooks.on(`${MODULE_ID}.explorationChanged`, () => {
+  bar.requestRebuild();
+  refreshGM();
+});
+
+// Efeitos das atividades de exploração no combate (só o mestre aplica).
+Hooks.on("createCombatant", combatant => exploration.onCombatantCreated(combatant));
+Hooks.on("updateCombatant", (combatant, changes) => exploration.onInitiativeRolled(combatant, changes));
+Hooks.on("combatStart", combat => exploration.onCombatStart(combat));
 Hooks.on("deleteActor", () => bar.requestRebuild());
 for (const hook of ["createItem", "updateItem", "deleteItem"]) {
   Hooks.on(hook, item => bar.onActorChange(item.parent));
@@ -79,4 +115,15 @@ Hooks.on("getSceneControlButtons", controls => {
     active: game.user.isGM ? !getSetting("hidden") : !getSetting("collapsed"),
     onChange: (_event, active) => bar.toggleHidden(!active),
   };
+  // Mestre no PF2e: janela das atividades de exploração.
+  if (game.user.isGM && exploration.isPf2e()) {
+    tokens.tools[`${MODULE_ID}-exploration`] = {
+      name: `${MODULE_ID}-exploration`,
+      title: t("Controls.Exploration"),
+      icon: "fa-solid fa-compass",
+      order: Object.keys(tokens.tools).length,
+      button: true,
+      onChange: () => openGM(),
+    };
+  }
 });
